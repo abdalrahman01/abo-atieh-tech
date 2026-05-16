@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>التسجيل</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo"><h2>أبو عطية التقنية</h2></div>
+        <input type="checkbox" id="nav-toggle" class="nav-toggle">
+        <label for="nav-toggle" class="nav-toggle-label" aria-label="فتح القائمة"><span></span></label>
+        <div class="nav-menu">
+            <ul class="nav-links">
+                <li><a href="index.html">الرئيسية</a></li>
+                <li><a href="courses.html">المقررات</a></li>
+                <li><a href="blog.html">منشورات</a></li>
+                <li><a href="about.html">من نحن</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="register-container">
+        <h2>إنشاء حساب جديد</h2>
+        <br>
+        <form action="#">
+            <div class="form-group">
+                <label for="name">الاسم الكامل</label>
+                <input type="text" id="name" class="form-control" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="email">البريد الإلكتروني</label>
+                <input type="email" id="email" class="form-control" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">كلمة المرور</label>
+                <input type="password" id="password" class="form-control" required>
+            </div>
+
+            <div class="form-group">
+                <label for="cv">رفع ملف السيرة الذاتية (CV)</label>
+                <input type="file" id="cv" class="form-control">
+            </div>
+
+            <div class="form-group">
+                <label for="major">اختيار التخصص</label>
+                <select id="major" class="form-control">
+                    <option value="web">تطوير الويب</option>
+                    <option value="design">تصميم واجهات</option>
+                    <option value="mobile">تطبيقات الجوال</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>تحديد المستوى:</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="level" value="beginner" checked> مبتدئ</label>
+                    <label><input type="radio" name="level" value="intermediate"> متوسط</label>
+                    <label><input type="radio" name="level" value="advanced"> متقدم</label>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-primary" style="width: 100%;">تسجيل</button>
+        </form>
+    </div>
+
+</body>
+</html>
