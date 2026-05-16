@@ -1,36 +1,165 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap');
+
+/* المتغيرات الأساسية والألوان [cite: 38, 39, 43, 45, 48, 49] */
 :root {
-    --main-bg: #f0f0f0;
-    --card-bg: #ffffff;
-    --acent-color: #007bff;
-    --text-light: #ffffff;
-    --transition: 0.3s ease;
+  --main-bg: #0f172a;
+  --card-bg: #1e293b;
+  --accent-color: #38bdf8;
+  --text-light: #f1f5f9;
+  --transition: 0.3s ease;
 }
 
+/* إعادة ضبط المصنع والخط [cite: 51, 52, 54, 55, 56] */
 * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-    font-family: 'Cairo', sans-serif;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Cairo', sans-serif;
 }
 
 body {
-    direction: rtl;
-    background-color: var(--main-bg);
-    color: #333;
-    line-height: 1.6;
+  direction: rtl; /* اتجاه عربي [cite: 58] */
+  background-color: var(--main-bg); /* [cite: 60] */
+  color: var(--text-light); /* [cite: 61] */
 }
 
-a {
-    color: inherit;
-    text-decoration: none;
+a { text-decoration: none; color: inherit; } /* [cite: 64] */
+
+/* تنسيقات الزر الأساسي [cite: 65, 66, 67, 68, 69, 70, 71] */
+.btn-primary {
+  background-color: var(--accent-color);
+  color: var(--main-bg);
+  padding: 10px 25px;
+  border-radius: 5px;
+  font-weight: bold;
+  transition: var(--transition);
+  border: none;
+  cursor: pointer;
+  display: inline-block;
 }
-    .btn-primary {
-        background-color: var(--acent-color);
-        color: var(--text-light);
-        padding: 10px 20px;
-        border: none;
-        border-radius: 5px;
-        cursor: pointer;
-        transition: var(--transition);
-        font-weight: bold;
-    }
+.btn-primary:hover {
+  opacity: 0.8;
+}
+
+/* ================= Shared Components (Header & Footer) ================= */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 5%;
+  background-color: var(--card-bg);
+  position: sticky; /* قائمة تنقل لاصقة [cite: 9] */
+  top: 0;
+  z-index: 1000;
+}
+.nav-links { display: flex; gap: 20px; list-style: none; }
+.nav-links a { position: relative; transition: var(--transition); }
+.nav-links a:hover { color: var(--accent-color); }
+/* تأثيرات Pseudo-elements [cite: 34, 35] */
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  width: 0; height: 2px;
+  bottom: -5px; right: 0;
+  background-color: var(--accent-color);
+  transition: var(--transition);
+}
+.nav-links a:hover::after { width: 100%; }
+
+.footer {
+  background-color: var(--card-bg);
+  padding: 40px 5%;
+  text-align: center;
+  margin-top: 50px;
+}
+.social-icons a { margin: 0 10px; color: var(--accent-color); }
+
+/* ================= 1. الصفحة الرئيسية (index.html) ================= */
+.hero {
+  height: 80vh;
+  display: flex; /* باستخدام Flexbox [cite: 10] */
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background: linear-gradient(rgba(15, 23, 42, 0.8), rgba(15, 23, 42, 0.8)), url('images/hero.jpg') center/cover; /* صورة خلفية [cite: 10] */
+}
+.hero h1 { font-size: 3rem; margin-bottom: 20px; }
+.features {
+  display: flex; /* ترتيب بجانب بعضها في الشاشات الكبيرة [cite: 10] */
+  padding: 50px 5%;
+  gap: 20px;
+  justify-content: space-between;
+}
+.feature-box {
+  background-color: var(--card-bg);
+  padding: 30px;
+  border-radius: 10px;
+  flex: 1;
+  text-align: center;
+}
+@media (max-width: 768px) {
+  .features { flex-direction: column; } /* فوق بعضها في الجوال [cite: 10, 32] */
+}
+
+/* ================= 2. صفحة الكورسات (courses.html) ================= */
+.courses-grid {
+  display: grid; /* استخدام شبكة Grid [cite: 14] */
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* تجاوب تلقائي بدون Media Queries [cite: 16, 17] */
+  gap: 20px;
+  padding: 50px 5%;
+}
+.course-card {
+  background-color: var(--card-bg);
+  border-radius: 10px;
+  overflow: hidden;
+  text-align: center;
+  padding-bottom: 20px;
+}
+.course-card img { width: 100%; height: 200px; object-fit: cover; }
+.course-card h3, .course-card p { padding: 10px; }
+
+/* ================= 3. صفحة تفاصيل الكورس (course-details.html) ================= */
+.course-header { padding: 50px 5%; text-align: center; }
+.course-video { margin-top: 20px; width: 100%; max-width: 800px; height: 450px; background-color: #000; }
+.course-layout {
+  display: grid; /* استخدام Grid [cite: 23] */
+  grid-template-columns: 70% 28%; /* تقسيم غير متماثل [cite: 19, 22] */
+  gap: 2%;
+  padding: 20px 5%;
+}
+@media (max-width: 768px) {
+  .course-layout { grid-template-columns: 1fr; }
+}
+.sidebar {
+  background-color: var(--card-bg);
+  padding: 20px;
+  border-radius: 10px;
+  height: fit-content;
+}
+.learn-list { padding-right: 20px; margin-top: 20px; }
+
+/* ================= 4. صفحة التسجيل (register.html) ================= */
+.register-container {
+  max-width: 500px;
+  margin: 50px auto;
+  background-color: var(--card-bg);
+  padding: 30px;
+  border-radius: 10px;
+}
+.form-group { margin-bottom: 20px; display: flex; flex-direction: column; }
+.form-group label { margin-bottom: 8px; }
+.form-control {
+  background-color: var(--main-bg);
+  color: var(--text-light);
+  border: 1px solid #334155;
+  padding: 12px;
+  border-radius: 5px;
+  transition: var(--transition); /* اضافة transition [cite: 29] */
+  outline: none;
+}
+/* تنسيق الحقول لتتغير ألوانها عند الضغط عليها [cite: 29] */
+.form-control:focus {
+  border-color: var(--accent-color);
+  box-shadow: 0 0 5px var(--accent-color);
+}
+.radio-group { display: flex; gap: 15px; margin-top: 10px; }
